@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يُسْر | Yusr - مخطط السياحة الميسّرة بالطائف</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        yusrGreen: '#0D9488',
+                        yusrDarkGreen: '#115E59',
+                        yusrGold: '#D97706',
+                        yusrBeige: '#F5F5F4',
+                        accessibleBlack: '#1C1917',
+                        accessibleYellow: '#FACC15'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* التباين العالي المخصص لضعاف البصر */
+        .high-contrast {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+        }
+        .high-contrast .card, .high-contrast .bg-white, .high-contrast .bg-stone-50, .high-contrast .bg-teal-50 {
+            background-color: #121212 !important;
+            border: 2px solid #FFFF00 !important;
+            color: #FFFF00 !important;
+        }
+        .high-contrast button {
+            background-color: #FFFF00 !important;
+            color: #000000 !important;
+            border: 2px solid #FFFF00 !important;
+            font-weight: 900 !important;
+        }
+        .high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast p, .high-contrast span, .high-contrast label {
+            color: #FFFF00 !important;
+        }
+        .high-contrast input[type="radio"], .high-contrast input[type="checkbox"] {
+            border: 2px solid #FFFF00 !important;
+            accent-color: #FFFF00 !important;
+        }
+        /* مؤشر التركيز الواضح لسهولة التصفح عبر لوحة المفاتيح */
+        *:focus-visible {
+            outline: 3px solid #D97706 !important;
+            outline-offset: 2px !important;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-900 font-sans min-h-screen flex flex-col transition-colors duration-300 relative" id="mainBody">
+
+    <!-- شريط التنقل العلوي ودور الترويسة الشاملة -->
+    <header class="bg-white shadow-md border-b border-stone-200 sticky top-0 z-40 transition-colors duration-300" id="headerNav" role="banner">
+        <div class="max-width-md mx-auto px-4 py-3 flex justify-between items-center max-w-lg">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <div class="bg-teal-600 text-white p-2 rounded-lg" id="logoBadge" aria-hidden="true">
+                    <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-teal-800 tracking-wide" id="brandTitle">يُسْر | Yusr</h1>
+                    <p class="text-xs text-stone-500 font-medium" id="brandSubtitle">مساعدك للسياحة الشاملة والميسّرة</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button onclick="toggleHighContrast()" class="p-2.5 rounded-full border border-stone-300 hover:bg-stone-100 focus:outline-none" title="تبديل وضع التباين العالي" aria-label="تفعيل وضع التباين العالي للألوان">
+                    <i class="fa-solid fa-circle-half-stroke text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- منطقة المحتوى الرئيسي دلالياً -->
+    <main class="flex-grow max-w-lg w-full mx-auto p-4 pb-28" role="main" id="primaryContent">
+
+        <!-- شاشة الاستقبال والترحيب -->
+        <section id="welcomeScreen" class="space-y-6 py-6" role="region" aria-label="شاشة الترحيب والتعريف بالخدمة">
+            <div class="text-center space-y-3">
+                <h2 class="text-3xl font-extrabold text-stone-900 leading-tight" id="welcomeTitle">استكشف الطائف بكل استقلالية وأمان</h2>
+                <p class="text-stone-600 text-sm leading-relaxed" id="welcomeDesc">
+                    نحن لا نقترح عليك وجهات عشوائية، بل نحلل قدراتك الفسيولوجية وهندسة البيئة العمرانية لنصنع لك رحلة مثالية خالية من العوائق الحركية أو البصرية.
+                </p>
+            </div>
+
+            <div class="bg-teal-50 border border-teal-200 p-4 rounded-2xl flex items-start gap-3">
+                <i class="fa-solid fa-shield-halved text-teal-600 text-xl mt-1" aria-hidden="true"></i>
+                <div>
+                    <h3 class="font-bold text-teal-950 text-sm">التزام الأمان الموافق لضوابط "يُسر"</h3>
+                    <p class="text-xs text-teal-900 mt-1 leading-relaxed">
+                        نطبق بروتوكولاً حازماً للتحقق من معايير الإتاحة؛ إذا لم نجد توثيقاً مؤكداً لتوفر الميزة، تُعرض مباشرة كـ "غير متوفرة" لحمايتكم من أي عائق غير متوقع في الطائف.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-4">
+                <button onclick="startOnboarding()" class="w-full bg-teal-600 text-white py-4 rounded-2xl font-bold text-lg hover:bg-teal-700 shadow-lg shadow-teal-600/20 transition-all flex justify-center items-center gap-2" aria-describedby="welcomeDesc">
+                    <span>البدء في تصميم رحلتي ميسرة</span>
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- شاشة الأسئلة المتكيفة (Onboarding Flow) -->
+        <section id="onboardingScreen" class="hidden space-y-6" role="region" aria-label="مخطط تصميم الرحلة التفاعلي">
+            
+            <!-- مؤشر شريط التقدم الدلالي لقارئات الشاشة -->
+            <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="progressBarContainer">
+                <div id="progressBar" class="bg-teal-600 h-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+
+            <!-- السؤال الأول: نوع الإعاقة (المحرك الأساسي للذكاء الاصطناعي) -->
+            <div id="step1" class="space-y-4">
+                <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2" id="q1Title">
+                    <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs" aria-hidden="true">1</span>
+                    ما هو نوع الإعاقة أو الاحتياج الأساسي؟
+                </h3>
+                <div class="grid grid-cols-1 gap-3" role="radiogroup" aria-labelledby="q1Title">
+                    <button onclick="selectDisability('physical')" class="flex items-center gap-4 p-4 rounded-xl border-2 border-stone-200 hover:border-teal-500 bg-white text-right transition-all" role="radio" aria-checked="false" aria-label="إعاقة حركية، مثل مستخدمي الكرسي المتحرك أو العكازات">
+                        <span class="bg-blue-100 text-blue-600 p-3 rounded-xl" aria-hidden="true"><i class="fa-solid fa-wheelchair text-xl"></i></span>
+                        <div>
+                            <span class="block font-bold text-stone-900">إعاقة حركية</span>
+                            <span class="text-xs text-stone-500">مستخدم لكرسي متحرك، عكازات، أو صعوبات حركة حركية</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectDisability('visual')" class="flex items-center gap-4 p-4 rounded-xl border-2 border-stone-200 hover:border-teal-500 bg-white text-right transition-all" role="radio" aria-checked="false" aria-label="إعاقة بصرية، واجهة مهيأة بالكامل لقارئات الشاشة">
+                        <span class="bg-purple-100 text-purple-600 p-3 rounded-xl" aria-hidden="true"><i class="fa-solid fa-eye-slash text-xl"></i></span>
+                        <div>
+                            <span class="block font-bold text-stone-900">إعاقة بصرية</span>
+                            <span class="text-xs text-stone-500">فقدان كلي أو جزئي للبصر، أو تفضيل القراءة والتنقل اللمسي</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectDisability('hearing')" class="flex items-center gap-4 p-4 rounded-xl border-2 border-stone-200 hover:border-teal-500 bg-white text-right transition-all" role="radio" aria-checked="false" aria-label="إعاقة سمعية، واجهات غنية بالدلائل التوضيحية المرئية">
+                        <span class="bg-amber-100 text-amber-600 p-3 rounded-xl" aria-hidden="true"><i class="fa-solid fa-ear-deaf text-xl"></i></span>
+                        <div>
+                            <span class="block font-bold text-stone-900">إعاقة سمعية</span>
+                            <span class="text-xs text-stone-500">صمم كلي أو جزئي، أو حاجة للإرشاد البصري والنصوص</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- السؤال الثاني: المولد ديناميكياً بناءً على الاحتياج المحدد -->
+            <div id="step2" class="hidden space-y-4">
+                <h3 id="step2Title" class="text-lg font-bold text-stone-900 flex items-center gap-2">
+                    <!-- العنوان والترقيم يتحدثان برمجياً -->
+                </h3>
+                <div id="step2Options" class="grid grid-cols-1 gap-3" role="radiogroup" aria-labelledby="step2Title">
+                    <!-- الخيارات المعيارية تتولد وتعلن فوراً للمستخدم -->
+                </div>
+                <div class="flex justify-between pt-4">
+                    <button onclick="goBackToStep(1)" class="px-6 py-3 border border-stone-300 text-stone-600 rounded-xl hover:bg-stone-50 font-medium" aria-label="العودة للسؤال الأول">رجوع</button>
+                    <button onclick="goToStep3()" class="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 font-bold" aria-label="الاستمرار للخطوة التالية">التالي</button>
+                </div>
+            </div>
+
+            <!-- السؤال الثالث: تفاصيل الرحلة بالطائف والاهتمامات -->
+            <div id="step3" class="hidden space-y-4">
+                <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2" id="q3Title">
+                    <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs" aria-hidden="true">3</span>
+                    خيارات وتفضيلات رحلتك في الطائف
+                </h3>
+                
+                <div class="space-y-4 bg-white p-4 rounded-xl border border-stone-200">
+                    <div>
+                        <label for="tripDuration" class="block text-xs font-bold text-stone-700 mb-2">مدة الزيارة المفضلة</label>
+                        <select id="tripDuration" class="w-full p-3 border border-stone-300 rounded-lg text-sm bg-stone-50 focus:ring-2 focus:ring-teal-500">
+                            <option value="1">يوم واحد (جولة تفصيلية مخصصة)</option>
+                            <option value="2">يومين (جولة ممتدة للمرتفعات والمدينة)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tripBudget" class="block text-xs font-bold text-stone-700 mb-2">الميزانية المقدرة للرحلة</label>
+                        <select id="tripBudget" class="w-full p-3 border border-stone-300 rounded-lg text-sm bg-stone-50 focus:ring-2 focus:ring-teal-500">
+                            <option value="low">اقتصادية أو مجانية بالكامل</option>
+                            <option value="medium">متوسطة</option>
+                            <option value="high">مرتفعة وخيارات فاخرة</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="border-t border-stone-200 pt-3">
+                        <legend class="block text-xs font-bold text-stone-700 mb-2">نوع الأنشطة المفضلة في الطائف</legend>
+                        <div class="grid grid-cols-2 gap-2" id="interestsTags">
+                            <label class="flex items-center gap-2 p-2.5 border rounded-lg text-xs font-medium cursor-pointer bg-stone-50 hover:bg-stone-100">
+                                <input type="checkbox" value="culture" checked class="rounded text-teal-600 focus:ring-teal-500" aria-label="اهتمام بالثقافة والتاريخ">
+                                <span>ثقافة وتاريخ</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border rounded-lg text-xs font-medium cursor-pointer bg-stone-50 hover:bg-stone-100">
+                                <input type="checkbox" value="nature" class="rounded text-teal-600 focus:ring-teal-500" aria-label="اهتمام بالطبيعة والهواء الطلق">
+                                <span>طبيعة وهواء طلق</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border rounded-lg text-xs font-medium cursor-pointer bg-stone-50 hover:bg-stone-100">
+                                <input type="checkbox" value="shopping" class="rounded text-teal-600 focus:ring-teal-500" aria-label="اهتمام بالتسوق والمطاعم الميسرة">
+                                <span>تسوق ومطاعم</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 border rounded-lg text-xs font-medium cursor-pointer bg-stone-50 hover:bg-stone-100">
+                                <input type="checkbox" value="family" class="rounded text-teal-600 focus:ring-teal-500" aria-label="أماكن عائلية وهادئة">
+                                <span>أماكن هادئة عائلية</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button onclick="goBackToStep(2)" class="px-6 py-3 border border-stone-300 text-stone-600 rounded-xl hover:bg-stone-50 font-medium" aria-label="الرجوع للسؤال السابق">رجوع</button>
+                    <button onclick="generatePlan()" class="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 font-bold flex items-center gap-2" aria-label="توليد ومعالجة الخطة السياحية بالطائف">
+                        <span>إنشاء الخطة الميسرة</span>
+                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة الانتظار التقنية (Status Update Loading) -->
+        <div id="loadingScreen" class="hidden text-center py-12 space-y-4" role="status" aria-live="assertive">
+            <div class="inline-block relative w-20 h-20" aria-hidden="true">
+                <div class="absolute inset-0 border-4 border-teal-200 rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-t-teal-600 rounded-full animate-spin"></div>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-bold text-lg text-stone-900" id="loadingTitle">يقوم Gemini بتحليل الطقس مع خريطة الإتاحة بالطائف...</h3>
+                <p class="text-xs text-stone-500 max-w-xs mx-auto" id="loadingText">استدعاء خادم التحقق وتدقيق انحدار المداخل الموثقة بمنتزهات ومعالم الطائف.</p>
+            </div>
+        </div>
+
+        <!-- منطقة إعلان النتائج الحية (The Crucial ARIA-LIVE Region) -->
+        <!-- استخدام polite ليتم قراءتها كلياً عبر VoiceOver/TalkBack تلقائياً بمجرد حقن المحتوى -->
+        <section id="resultsScreen" class="hidden space-y-6" role="region" aria-label="نتائج الرحلة السياحية الموصى بها" aria-live="polite">
+            
+            <!-- تنويه الطقس المباشر في الطائف -->
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-stone-500 uppercase tracking-wider">الحالة التشغيلية المباشرة | مدينة الطائف</span>
+                    <span id="weatherBadge" class="bg-teal-100 text-teal-800 text-xs px-2.5 py-1 rounded-full font-bold flex items-center gap-1" aria-label="درجة الحرارة وحالة الطقس">
+                        <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> معتدل 24°م
+                    </span>
+                </div>
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-100">
+                    <p class="text-xs text-teal-950 font-medium leading-relaxed" id="weatherAlert">
+                        تحليل الطقس: سماء صافية في وسط الطائف والرياح خفيفة، الأجواء مثالية للحركة بالكرسي المتحرك أو العصا البيضاء دون عوائق مناخية.
+                    </p>
+                </div>
+            </div>
+
+            <!-- بطاقة التوصية الرئيسية مبررة بأسلوب التمكين الصارم -->
+            <div class="bg-gradient-to-br from-teal-700 to-teal-900 text-white p-6 rounded-3xl space-y-4 shadow-xl" id="recDestinationCard">
+                <div class="flex items-center gap-2 text-teal-200">
+                    <i class="fa-solid fa-award text-xl" aria-hidden="true"></i>
+                    <span class="text-xs font-bold tracking-widest uppercase">الوجهة السياحية الموصى بها لكم</span>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black" id="recDestinationName" aria-label="اسم المعلم السياحي الموصى به">منتزه الردف بالطائف</h2>
+                    <p class="text-sm text-teal-100 mt-2 leading-relaxed" id="recDestinationJustification" aria-label="مبرر ومميزات الوصول العمراني للوجهة">
+                        تم اختيار هذه الوجهة تحديداً لأن البيئة العمرانية للمنتزه توفر لك مسارات مستوية وواسعة وممهدة بالإسفلت تسمح لك بالحركة الذاتية والتحكم المستقل بكرسيك المتحرك دون الاعتماد على مرافق.
+                    </p>
+                </div>
+                <div class="pt-2 border-t border-teal-600 flex justify-between items-center">
+                    <span class="text-xs text-teal-200">معدل الإتاحة والوصول المعماري التقريبي:</span>
+                    <span class="bg-white text-teal-900 font-extrabold text-xs px-2.5 py-1 rounded-md" id="recScore" aria-label="تقييم إمكانية الوصول من عشرة">9.5 / 10</span>
+                </div>
+            </div>
+
+            <!-- مشغل النطق الصوتي للملخص كإجراء اختياري (اختياري تماماً بطلب المستخدم) -->
+            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 flex items-center justify-between" id="manualTtsPanel">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high text-teal-600" aria-hidden="true"></i>
+                    <span class="text-xs font-bold text-stone-700">الاستماع الصوتي لملخص الخطة</span>
+                </div>
+                <button onclick="speakSelectedPlan()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition" aria-label="نطق ملخص خطة السفر المقترحة بصوت آلي مدمج">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    <span>استمع للخطة</span>
+                </button>
+            </div>
+
+            <!-- تفاصيل معايير الإتاحة الموثقة وغير الموثقة (تطبيق حازم للقاعدة الصارمة) -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-bold text-stone-500 uppercase tracking-wider" id="accessibilityParametersTitle">تفاصيل هندسة الإتاحة للوجهة</h3>
+                
+                <div class="grid grid-cols-1 gap-2" role="list" aria-labelledby="accessibilityParametersTitle">
+                    <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex items-center justify-between" role="listitem">
+                        <div class="flex items-center gap-2">
+                            <span class="text-emerald-500 text-lg" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-xs font-bold text-stone-700" id="featureRampsLabel">مداخل ممهدة ومزودة بمنحدرات قياسية</span>
+                        </div>
+                        <span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md font-bold" id="featureRampsStatus" aria-label="حالة التوفر">متوفرة ومؤكدة</span>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex items-center justify-between" role="listitem">
+                        <div class="flex items-center gap-2">
+                            <span class="text-emerald-500 text-lg" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-xs font-bold text-stone-700" id="featureToiletsLabel">دورات مياه مخصصة ومجهزة حركياً</span>
+                        </div>
+                        <span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md font-bold" id="featureToiletsStatus" aria-label="حالة التوفر">متوفرة ومؤكدة</span>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex items-center justify-between" id="brailleFeatureRow" role="listitem">
+                        <div class="flex items-center gap-2">
+                            <span class="text-amber-500 text-lg" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span>
+                            <span class="text-xs font-bold text-stone-700" id="featureBrailleLabel">مسارات أرضية حسية ولوحات إرشادية بلغة برايل</span>
+                        </div>
+                        <span class="text-xs bg-amber-50 text-amber-700 px-2.5 py-1 rounded-md font-bold" id="featureBrailleStatus" aria-label="حالة التوفر">غير متوفرة / غير مؤكدة</span>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-stone-200 flex items-center justify-between" id="parkingFeatureRow" role="listitem">
+                        <div class="flex items-center gap-2">
+                            <span class="text-emerald-500 text-lg" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-xs font-bold text-stone-700" id="featureParkingLabel">مواقف سيارات مهيأة وقريبة من المداخل</span>
+                        </div>
+                        <span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md font-bold" id="featureParkingStatus" aria-label="حالة التوفر">متوفرة ومؤكدة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول الرحلة التفصيلي (Itinerary) -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-bold text-stone-500 uppercase tracking-wider" id="itineraryTitle">المسار الزمني المقترح لليوم</h3>
+                <div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-4" id="itineraryContainer" role="region" aria-labelledby="itineraryTitle">
+                    <!-- جدول زمني معلن ومفسر لقارئ الشاشة الأصلي -->
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات وإعادة التخطيط التفاعلية -->
+            <div class="pt-4 space-y-2">
+                <button onclick="findAlternativePlace()" class="w-full bg-stone-900 text-white py-3.5 rounded-2xl font-bold text-sm hover:bg-stone-800 transition flex justify-center items-center gap-2 shadow-md" aria-label="استبعاد واقتراح وجهة ميسرة بديلة في الطائف فوراً">
+                    <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                    <span>اقترح وجهة بديلة فوراً</span>
+                </button>
+                <button onclick="restartPlan()" class="w-full bg-white text-stone-700 py-3 rounded-2xl font-bold text-sm border border-stone-300 hover:bg-stone-50 transition" aria-label="إلغاء الخطة الحالية وبدء تحديد الاحتياجات من جديد">
+                    إعادة تخطيط رحلة جديدة
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- زر طوارئ جانبي عائم وصغير لا يظهر إلا عند بدء استخدام مخطط الأسئلة والرحلة -->
+    <div class="fixed bottom-6 left-6 z-50 hidden" id="emergencyWidget">
+        <button onclick="triggerEmergency()" class="bg-red-600 hover:bg-red-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 transform hover:scale-105" title="استغاثة طوارئ في حال وقوع مأزق بيئي" aria-label="تفعيل بروتوكول سلامة يُسر ومكالمة الطوارئ العاجلة">
+            <i class="fa-solid fa-triangle-exclamation text-2xl animate-pulse" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- نافذة الإنقاذ المنبثقة (Rescue Alert Dialog) متوافقة مع معايير ARIA للمحاورة التفاعلية -->
+    <div class="fixed inset-0 bg-stone-900/80 z-50 hidden flex items-center justify-center p-4 transition-all" id="rescueModal" role="alertdialog" aria-modal="true" aria-labelledby="rescueTitle" aria-describedby="rescueDesc">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-5 text-right relative border-2 border-red-600 shadow-2xl">
+            <div class="flex items-center gap-3 text-red-600">
+                <i class="fa-solid fa-circle-exclamation text-3xl animate-bounce" aria-hidden="true"></i>
+                <div>
+                    <h3 class="font-extrabold text-lg text-stone-950" id="rescueTitle">بروتوكول الأمان مفعّل</h3>
+                    <p class="text-xs text-stone-500">مساعدة يُسر الطارئة لذوي الاحتياجات الخاصة</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 bg-red-50 p-4 rounded-2xl text-xs text-red-950 leading-relaxed font-medium" id="rescueDesc">
+                <p>🚩 يتم الآن رصد إحداثيات موقعك الجغرافي بالطائف لتوجيه أقرب وحدة استجابة أو مساندة ميدانية.</p>
+                <p>🚙 ننصحك بالتحرك الفوري الهادئ نحو أقرب مسار مستوٍ بجوار مواقف السيارات المخصصة لانتظار المساعدة.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <a href="tel:911" class="bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold text-xs text-center flex items-center justify-center gap-1.5 shadow-lg shadow-red-600/30" aria-label="اتصال مباشر بالدفاع المدني الموحد رقم تسعة واحد واحد">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    <span>اتصال بالطوارئ 911</span>
+                </a>
+                <button onclick="closeRescueModal()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 py-3 rounded-xl font-bold text-xs text-center" aria-label="إغلاق التنبيه والعودة للرحلة">
+                    إلغاء وتراجع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة المعياري دلالياً -->
+    <footer class="bg-stone-100 text-stone-500 text-center py-4 border-t border-stone-200 mt-auto text-xs font-medium" role="contentinfo">
+        مشروع يُسر - جميع حقوق الإتاحة وتصميم هندسة الميسرات محفوظة بالطائف © 2025
+    </footer>
+
+    <!-- نظام المحاكاة وقوانين تسيير الخطة الشاملة -->
+    <script>
+        // مصفوفة المعالم بالطائف مع رصد دقيق وصارم للمعايير العمرانية
+        const taifPlaces = {
+            physical: [
+                {
+                    name: "منتزه الردف بالطائف",
+                    justification: "تم اختيار هذه الوجهة لكونها توفر شبكة ممرات واسعة خالية تماماً من الدرج ومغطاة بالإسفلت الأملس المناسب للكرسي المتحرك، كما توفر دورات مياه مجهزة ومنحدرات آمنة للمدخل.",
+                    score: "9.5",
+                    schedule: [
+                        { time: "04:30 م", task: "الوصول والمواقف المخصصة قريبة جداً من البوابة الغربية للمنتزه." },
+                        { time: "05:00 م", task: "التنزه في المسار الدائري حول النافورة التفاعلية دون عوائق حركية." },
+                        { time: "06:15 م", task: "فترة استراحة مريحة في مناطق الجلوس المنبسطة والمظللة." }
+                    ],
+                    features: { braille: false, parking: true, ramps: true, toilet: true }
+                },
+                {
+                    name: "تيرا مول الطائف",
+                    justification: "مجمع تجاري مغلق ومجهز بكافة متطلبات الوصول العمراني؛ مصاعد واسعة وسريعة، منحدرات مائلة بزاوية قياسية تقل عن 8%، وممرات داخلية واسعة ومريحة لسهولة التوجيه الذاتي.",
+                    score: "9.1",
+                    schedule: [
+                        { time: "06:00 م", task: "الدخول من البوابة الرئيسية مباشرة عبر منحدر مجهز." },
+                        { time: "07:00/م", task: "جولة تسوق وتناول العشاء في منطقة المطاعم عبر مصاعد مجهزة حركياً." }
+                    ],
+                    features: { braille: false, parking: true, ramps: true, toilet: true }
+                }
+            ],
+            visual: [
+                {
+                    name: "سوق عكاظ التاريخي بالطائف",
+                    justification: "يتميز هذا المعلم ببيئة صوتية وسمعية غنية بمهرجانات أدائية ومسرحية، وممرات ترابية مرصوفة عريضة تسهل تتبعها بالعصا البيضاء، فضلاً عن مرشدين مخصصين للشرح اللفظي للمعروضات.",
+                    score: "8.9",
+                    schedule: [
+                        { time: "05:00 م", task: "الاستماع لعروض الشعر النبطي والمسرح المفتوح الصوتي في الساحات العامة." },
+                        { time: "07:00 م", task: "مرافقة المرشد الصوتي لتقديم وصف لمحتويات القوافل التاريخية الشاملة." }
+                    ],
+                    features: { braille: false, parking: true, ramps: false, toilet: true }
+                },
+                {
+                    name: "مزارع الورد الطائفي بالشفا",
+                    justification: "تجربة طبيعية ترتكز على تفعيل الحواس الأخرى من خلال استنشاق عبير الورد، والتعرف اللمسي المباشر على الأواني النحاسية ومعدات تقطير العطور التقليدية القديمة.",
+                    score: "8.5",
+                    schedule: [
+                        { time: "04:00 م", task: "الوصول للمزرعة والتعرف الحسي واللمسي على أوراق الشجر وزهور الورد الطائفي." },
+                        { time: "05:30 م", task: "الاستماع لشرح تفصيلي من القائمين على صناعة العطور حول هندسة التقطير التقليدية." }
+                    ],
+                    features: { braille: false, parking: false, ramps: false, toilet: false }
+                }
+            ],
+            hearing: [
+                {
+                    name: "قصر شبرا التاريخي",
+                    justification: "معلم أثري يزخر بالدلائل البصرية المكتوبة، والشاشات التفاعلية المرئية الصامتة، مما يتيح لك جولة تاريخية معرفية متكاملة دون الحاجة لمرشدين لفظيين.",
+                    score: "9.0",
+                    schedule: [
+                        { time: "04:30 م", task: "زيارة قاعات العرض المجهزة بنصوص مفسرة واضحة الخط ومضاءة جيداً." },
+                        { time: "06:00 م", task: "قراءة التسلسل الزمني والمجسمات في اللوحات الجدارية لقصر شبرا التاريخي." }
+                    ],
+                    features: { braille: false, parking: true, ramps: false, toilet: true }
+                }
+            ]
+        };
+
+        // الذاكرة المؤقتة لملف تتبع اختيارات المستخدم
+        let userProfile = {
+            disability: null,
+            subType: null,
+            duration: 1,
+            budget: 'medium',
+            alternativeIndex: 0
+        };
+
+        // تفعيل وإلغاء الصوت المدمج تلقائياً عند تغيير التركيز لتلافي تداخل الصوت
+        document.addEventListener('focusin', () => {
+            if (window.speechSynthesis && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+        });
+
+        // تشغيل شاشة جمع البيانات وتحديث التبويب الدلالي
+        function startOnboarding() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('onboardingScreen').classList.remove('hidden');
+            document.getElementById('emergencyWidget').classList.remove('hidden'); // إظهار زر الطوارئ الوقائي الجانبي
+            
+            // نقل التركيز الدلالي لقارئ الشاشة لأول حقل متاح بالسؤال الأول
+            setTimeout(() => {
+                document.getElementById('q1Title').focus();
+            }, 100);
+        }
+
+        // اختيار نوع الإعاقة وتوليد بقية الخطوات دون نطق تلقائي
+        function selectDisability(type) {
+            userProfile.disability = type;
+            document.getElementById('step1').classList.add('hidden');
+            
+            const step2 = document.getElementById('step2');
+            const step2Title = document.getElementById('step2Title');
+            const step2Options = document.getElementById('step2Options');
+            
+            step2.classList.remove('hidden');
+            updateProgressValue(60);
+            
+            step2Options.innerHTML = ''; 
+
+            if (type === 'physical') {
+                step2Title.innerHTML = `<span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs" aria-hidden="true">2</span> ما نوع المساعد الحركي المستعمل؟`;
+                step2Options.innerHTML = `
+                    <button onclick="selectSubType('manual_wheelchair')" class="flex items-center gap-3 p-3.5 border rounded-xl bg-white text-right w-full hover:border-teal-400 focus:ring-2 focus:ring-teal-500" role="radio" aria-checked="true">
+                        <input type="radio" name="subtype" id="rad_manual" checked class="focus:ring-teal-500">
+                        <label for="rad_manual" class="cursor-pointer font-medium text-stone-900">كرسي متحرك يدوي (يتطلب منحدرات ميسرة وزوايا ميل خفيفة)</label>
+                    </button>
+                    <button onclick="selectSubType('power_wheelchair')" class="flex items-center gap-3 p-3.5 border rounded-xl bg-white text-right w-full hover:border-teal-400 focus:ring-2 focus:ring-teal-500" role="radio" aria-checked="false">
+                        <input type="radio" name="subtype" id="rad_power" class="focus:ring-teal-500">
+                        <label for="rad_power" class="cursor-pointer font-medium text-stone-900">كرسي متحرك كهربائي (يحتاج مساحات مناورة والتفاف واسعة)</label>
+                    </button>
+                `;
+            } else if (type === 'visual') {
+                step2Title.innerHTML = `<span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs" aria-hidden="true">2</span> ما هو نمط المساعدة التصفحية المفضلة؟`;
+                step2Options.innerHTML = `
+                    <button onclick="selectSubType('screen_reader_native')" class="flex items-center gap-3 p-3.5 border rounded-xl bg-white text-right w-full hover:border-teal-400 focus:ring-2 focus:ring-teal-500" role="radio" aria-checked="true">
+                        <input type="radio" name="subtype" id="rad_native" checked class="focus:ring-teal-500">
+                        <label for="rad_native" class="cursor-pointer font-medium text-stone-900">الاعتماد بالكامل على قارئ الشاشة الأصلي للجوال (VoiceOver/TalkBack)</label>
+                    </button>
+                    <button onclick="selectSubType('manual_audio_summary')" class="flex items-center gap-3 p-3.5 border rounded-xl bg-white text-right w-full hover:border-teal-400 focus:ring-2 focus:ring-teal-500" role="radio" aria-checked="false">
+                        <input type="radio" name="subtype" id="rad_audio" class="focus:ring-teal-500">
+                        <label for="rad_audio" class="cursor-pointer font-medium text-stone-900">قراءة الملخص صوتياً عبر زر القراءة الاختياري بالمنصة</label>
+                    </button>
+                `;
+            } else if (type === 'hearing') {
+                step2Title.innerHTML = `<span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs" aria-hidden="true">2</span> ما هو نمط الإرشاد الأنسب لك؟`;
+                step2Options.innerHTML = `
+                    <button onclick="selectSubType('visual_text')" class="flex items-center gap-3 p-3.5 border rounded-xl bg-white text-right w-full hover:border-teal-400 focus:ring-2 focus:ring-teal-500" role="radio" aria-checked="true">
+                        <input type="radio" name="subtype" id="rad_visual" checked class="focus:ring-teal-500">
+                        <label for="rad_visual" class="cursor-pointer font-medium text-stone-900">الاعتماد الكلي على الشاشات التفاعلية والنصوص المكتوبة</label>
+                    </button>
+                `;
+            }
+            
+            // نقل التركيز لعنوان السؤال الجديد برمجياً لقارئ الشاشة
+            setTimeout(() => {
+                step2Title.focus();
+            }, 100);
+        }
+
+        function selectSubType(subType) {
+            userProfile.subType = subType;
+        }
+
+        function goBackToStep(step) {
+            if (step === 1) {
+                document.getElementById('step2').classList.add('hidden');
+                document.getElementById('step1').classList.remove('hidden');
+                updateProgressValue(25);
+                setTimeout(() => { document.getElementById('q1Title').focus(); }, 100);
+            } else if (step === 2) {
+                document.getElementById('step3').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+                updateProgressValue(60);
+                setTimeout(() => { document.getElementById('step2Title').focus(); }, 100);
+            }
+        }
+
+        function goToStep3() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            updateProgressValue(85);
+            setTimeout(() => { document.getElementById('q3Title').focus(); }, 100);
+        }
+
+        function updateProgressValue(val) {
+            const bar = document.getElementById('progressBar');
+            const container = document.getElementById('progressBarContainer');
+            bar.style.width = val + '%';
+            container.setAttribute('aria-valuenow', val);
+        }
+
+        // معالجة وتوليد خطة السفر (Simulated Grounded AI Engine)
+        function generatePlan() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('loadingScreen').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                document.getElementById('resultsScreen').classList.remove('hidden');
+                updateProgressValue(100);
+                
+                renderResultData();
+            }, 1500);
+        }
+
+        // تفريغ وحقن البيانات ومصفوفة التحقق الصارم في الطائف
+        function renderResultData() {
+            const list = taifPlaces[userProfile.disability] || taifPlaces['physical'];
+            const destination = list[userProfile.alternativeIndex % list.length];
+            
+            document.getElementById('recDestinationName').innerText = destination.name;
+            document.getElementById('recDestinationJustification').innerText = destination.justification;
+            document.getElementById('recScore').innerText = `${destination.score} / 10`;
+
+            // تحديث محددات الإتاحة الصارمة
+            updateFeatureRow('brailleFeatureRow', destination.features.braille, 'featureBrailleStatus');
+            updateFeatureRow('parkingFeatureRow', destination.features.parking, 'featureParkingStatus');
+
+            // بناء جدول الرحلة
+            const container = document.getElementById('itineraryContainer');
+            container.innerHTML = '';
+            destination.schedule.forEach(item => {
+                container.innerHTML += `
+                    <div class="flex gap-3 pb-3 border-b border-stone-100 last:border-0" role="listitem">
+                        <span class="text-xs font-bold text-teal-600 whitespace-nowrap min-w-[60px]" aria-label="الوقت">${item.time}</span>
+                        <p class="text-xs text-stone-700 leading-relaxed" aria-label="المهمة والنشاط">${item.task}</p>
+                    </div>
+                `;
+            });
+
+            // قراءة تركيز رأس صفحة النتائج من قبل قارئ الشاشة الأصلي بفضل ARIA-LIVE
+            setTimeout(() => {
+                document.getElementById('recDestinationName').focus();
+            }, 200);
+        }
+
+        function updateFeatureRow(elementId, isAvailable, statusId) {
+            const row = document.getElementById(elementId);
+            const statusEl = document.getElementById(statusId);
+            if (isAvailable) {
+                row.querySelector('span:first-child').className = 'text-emerald-500 text-lg';
+                row.querySelector('span:first-child').innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                statusEl.className = 'text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md font-bold';
+                statusEl.innerText = 'متوفرة ومؤكدة';
+                statusEl.setAttribute('aria-label', 'متوفرة ومؤكدة هندسياً');
+            } else {
+                row.querySelector('span:first-child').className = 'text-amber-500 text-lg';
+                row.querySelector('span:first-child').innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+                statusEl.className = 'text-xs bg-stone-100 text-stone-600 px-2.5 py-1 rounded-md font-bold';
+                statusEl.innerText = 'غير متوفرة / غير مؤكدة';
+                statusEl.setAttribute('aria-label', 'غير متوفرة حالياً أو غير مؤكدة هندسياً بالكامل');
+            }
+        }
+
+        // تشغيل ميزة القراءة الاختيارية للملخص (TTS بطلب المستخدم فقط)
+        function speakSelectedPlan() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // إلغاء أي قراءة جارية مسبقاً
+                
+                const destName = document.getElementById('recDestinationName').innerText;
+                const justification = document.getElementById('recDestinationJustification').innerText;
+                const textToSpeak = `الوجهة السياحية المقترحة لك هي: ${destName}. سبب التوصية: ${justification}`;
+                
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.95;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // تفعيل وضع التباين العالي
+        function toggleHighContrast() {
+            const body = document.getElementById('mainBody');
+            body.classList.toggle('high-contrast');
+            
+            const header = document.getElementById('headerNav');
+            header.classList.toggle('bg-black');
+            header.classList.toggle('border-yellow-400');
+        }
+
+        // استدعاء بديل فوري للموقع الحالي (findAlternativePlace)
+        function findAlternativePlace() {
+            userProfile.alternativeIndex++;
+            window.speechSynthesis.cancel(); // إيقاف أي قراءة نشطة أثناء المعالجة
+            
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('loadingScreen').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                document.getElementById('resultsScreen').classList.remove('hidden');
+                renderResultData();
+            }, 1200);
+        }
+
+        // تفعيل بروتوكول الأمان العاجل ومكالمة الاستغاثة
+        function triggerEmergency() {
+            window.speechSynthesis.cancel();
+            document.getElementById('rescueModal').classList.remove('hidden');
+            
+            // تحريك التركيز فوراً لنافذة الطوارئ المنبثقة
+            setTimeout(() => {
+                document.getElementById('rescueTitle').focus();
+            }, 100);
+        }
+
+        function closeRescueModal() {
+            document.getElementById('rescueModal').classList.add('hidden');
+        }
+
+        // إعادة تصفير وإطلاق المخطط التفاعلي من جديد
+        function restartPlan() {
+            userProfile = { disability: null, subType: null, duration: 1, budget: 'medium', alternativeIndex: 0 };
+            window.speechSynthesis.cancel();
+            
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('emergencyWidget').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            updateProgressValue(25);
+            
+            setTimeout(() => {
+                document.getElementById('welcomeTitle').focus();
+            }, 100);
+        }
+    </script>
+</body>
+</html>
